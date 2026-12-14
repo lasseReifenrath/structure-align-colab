@@ -2,7 +2,7 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lasseReifenrath/structure-align-colab/blob/main/Protein_structure_alignment.ipynb)
 
-A Google Colab notebook that aligns two protein structures with up to 11 methods, rescores every alignment with the same code, and lets you compare the results in interactive 3D views, alignment views and plots.
+A Google Colab notebook that aligns protein structures with up to 11 methods, rescores every alignment with the same code, and lets you compare the results in interactive 3D views, alignment views and plots. Give it a query and a target, or search a single query against PDB, AlphaFold DB, CATH or MGnify with the Foldseek web server and re-align the hits you pick.
 
 ## Quick start
 
@@ -10,6 +10,15 @@ A Google Colab notebook that aligns two protein structures with up to 11 methods
 2. *Runtime → Run all*.
 3. In cell 1, enter two PDB IDs (e.g. `1MBN` and `2HHB`, chain `A`), AlphaFold DB accessions (e.g. `P69905`), or upload your own PDB/mmCIF files.
 4. In cell 2, pick the methods you want to compare.
+
+### Search mode: one query, pick the targets from Foldseek hits
+
+1. In cell 1, set `mode` to *search* and give only the query.
+2. Cell 1b sends the query to the [Foldseek web server](https://search.foldseek.com) and searches the databases you tick: PDB100, AlphaFold DB (Swiss-Prot, UniProt50, proteomes), CATH50 and MGnify-ESM30. It shows a sortable hit table and a plot of E-value against sequence identity, where remote homologs stand out. `max_identity` hides close relatives from the table.
+3. In cell 1c, enter the hit numbers to re-align, e.g. `1,4,7` or `2-6` (up to 20). The structures are downloaded from RCSB PDB, AlphaFold DB or the ESM Atlas. CATH domains and partial-chain hits are trimmed to the matched region.
+4. Cell 2 aligns the query with every picked hit, using each selected method. Cell 2b shows a targets × methods score heatmap and lets you choose the target that cells 3–8 display.
+
+The query structure is uploaded to the public Foldseek server, so don't use search mode for structures you need to keep private.
 
 Each external tool is downloaded or compiled the first time it is used in a session.
 
@@ -54,7 +63,7 @@ Before scoring, structures are reduced to one chain and residues without a compl
 - per-residue distance lanes (one row per method) and LDDT profiles
 - method agreement matrix
 
-The plots are Plotly charts, so you can hover, zoom, hide methods via the legend and export SVGs. The download cell zips superposed PDBs, FASTA and HTML alignments, residue-pair tables, scores and the interactive plots.
+The plots are Plotly charts, so you can hover, zoom, hide methods via the legend and export SVGs. The download cell zips superposed PDBs, FASTA and HTML alignments, residue-pair tables, scores and the interactive plots. In search mode it also includes the full hit list and the scores of every re-aligned target.
 
 ## Platform notes
 
@@ -75,6 +84,7 @@ The notebook is built for Colab (Linux x86-64). It also runs in local Jupyter, w
 If you use these tools, please cite them:
 
 - **Foldseek**: van Kempen M, *et al.* Fast and accurate protein structure search with Foldseek. *Nat Biotechnol* (2024)
+- **Foldseek web server**: Kim W, Mirdita M, Levy Karin E, Gilchrist CLM, Schweke H, Söding J, Levy ED, Steinegger M. Rapid and sensitive protein complex alignment with Foldseek-Multimer. *Nat Methods* (2025)
 - **LoL-align**: Reifenrath L, van Kempen M, Kim G, Kim SH, Radnezhad M, Gilchrist CLM, Mirdita M, Steinegger M, Söding J. LoL-align: sensitive and fast probabilistic protein structure alignment. *Nat Methods* (2026), doi:10.1038/s41592-026-03249-w
 - **TM-align**: Zhang Y, Skolnick J. TM-align: a protein structure alignment algorithm based on the TM-score. *Nucleic Acids Res* (2005)
 - **US-align**: Zhang C, Shine M, Pyle AM, Zhang Y. US-align: universal structure alignments of proteins, nucleic acids, and macromolecular complexes. *Nat Methods* (2022)
